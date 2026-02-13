@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Ram ❤️</title>
+
+<style>
+html, body{
+  margin:0;
+  padding:0;
+  min-height:100%;
+  font-family:Arial, sans-serif;
+
+  /* Force visible background */
+  background-color:#ffdde1 !important;
+  background-image:linear-gradient(135deg,#ff9a9e,#fad0c4) !important;
+  background-attachment:fixed;
+  background-repeat:no-repeat;
+  background-size:cover;
+
+  color:#4a0033 !important;
+  text-align:center;
+}
+
+/* Container */
+.container{
+  padding:20px;
+}
+
+/* Hide sections */
+.hidden{
+  display:none;
+}
+
+/* Buttons */
+button{
+  padding:12px 22px;
+  font-size:16px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  margin:15px;
+  background:#ff2d75;
+  color:white;
+}
+
+/* Game area */
+#gameArea{
+  position:relative;
+  height:300px;
+  background:white;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:20px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Hearts */
+.heart{
+  position:absolute;
+  font-size:26px;
+  cursor:pointer;
+  animation: rise linear forwards;
+}
+
+@keyframes rise{
+  from{ transform:translateY(0); opacity:1;}
+  to{ transform:translateY(-320px); opacity:0;}
+}
+
+/* Sparkle */
+.sparkle{
+  position:fixed;
+  font-size:14px;
+  animation:spark 0.8s forwards;
+}
+
+@keyframes spark{
+  from{ transform:translate(0,0); opacity:1;}
+  to{ transform:translate(var(--x),var(--y)); opacity:0;}
+}
+
+/* Fireworks */
+.firework{
+  position:fixed;
+  font-size:30px;
+  animation:boom 1s forwards;
+}
+
+@keyframes boom{
+  from{ transform:scale(0); opacity:1;}
+  to{ transform:scale(2); opacity:0;}
+}
+
+#countdown{
+  font-size:22px;
+  margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2 id="title">Start Surprise 💖</h2>
+<button id="startBtn" onclick="startGame()">Start</button>
+
+<div id="gameSection" class="hidden">
+  <h3>Catch 5 Hearts ❤️</h3>
+  <div id="score">0 / 5</div>
+  <div id="gameArea"></div>
+  <button id="continueBtn" class="hidden" onclick="showCountdown()">Continue</button>
+</div>
+
+<div id="countdownSection" class="hidden">
+  <h3>Countdown to March 6 💍</h3>
+  <div id="countdown"></div>
+  <button onclick="showProposal()">Next</button>
+</div>
+
+<div id="proposalSection" class="hidden">
+  <h2>Will you be Ram for your Sita? ❤️</h2>
+  <button onclick="divineYes()">YES</button>
+</div>
+
+<div id="letterSection" class="hidden">
+  <h3>Our Love Story 💖</h3>
+  <p>
+  When an introvert met an extrovert,<br>
+  life met a balance of calm, peace and chaos.<br>
+  Your silence and my words fit perfectly.<br>
+  Our love story is written by destiny,<br>
+  and God made this happen for both of us.
+  </p>
+  <button onclick="showSecret()">Open Secret Message</button>
+</div>
+
+<div id="secretSection" class="hidden">
+  <h3>Secret Message 💌</h3>
+  <p>
+  My dear Ram (Anil),<br>
+  in the world of Ravanas,<br>
+  God gave me my Ram.<br>
+  Forever your Sita.<br>
+  And yes… I love you ❤️
+  </p>
+</div>
+
+</div>
+
+<script>
+let count=0;
+let countdownStarted=false;
+
+function startGame(){
+  document.getElementById("startBtn").classList.add("hidden");
+  document.getElementById("title").classList.add("hidden");
+  document.getElementById("gameSection").classList.remove("hidden");
+  createHearts();
+}
+
+function createHearts(){
+  count=0;
+  document.getElementById("score").innerHTML="0 / 5";
+  document.getElementById("continueBtn").classList.add("hidden");
+
+  const area=document.getElementById("gameArea");
+  area.innerHTML="";
+
+  for(let i=0;i<12;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*90+"%";
+    heart.style.bottom="-20px";
+    heart.style.animationDuration=(3+Math.random()*2)+"s";
+
+    heart.onclick=function(e){
+      createSparkles(e.clientX,e.clientY);
+      heart.remove();
+      count++;
+      document.getElementById("score").innerHTML=count+" / 5";
+      if(count>=5){
+        document.getElementById("continueBtn").classList.remove("hidden");
+      }
+    };
+
+    area.appendChild(heart);
+  }
+}
+
+function createSparkles(x,y){
+  for(let i=0;i<6;i++){
+    let sp=document.createElement("div");
+    sp.className="sparkle";
+    sp.innerHTML="✨";
+    let angle=Math.random()*360;
+    let radius=20+Math.random()*30;
+    sp.style.left=x+"px";
+    sp.style.top=y+"px";
+    sp.style.setProperty('--x',Math.cos(angle)*radius+"px");
+    sp.style.setProperty('--y',Math.sin(angle)*radius+"px");
+    document.body.appendChild(sp);
+    setTimeout(()=>sp.remove(),800);
+  }
+}
+
+function showCountdown(){
+  document.getElementById("gameSection").classList.add("hidden");
+  document.getElementById("countdownSection").classList.remove("hidden");
+
+  if(!countdownStarted){
+    startCountdown();
+    countdownStarted=true;
+  }
+}
+
+function startCountdown(){
+  const target=new Date("March 6, 2026 00:00:00").getTime();
+  setInterval(()=>{
+    const now=new Date().getTime();
+    const diff=target-now;
+    const d=Math.floor(diff/(1000*60*60*24));
+    const h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const m=Math.floor((diff%(1000*60*60))/(1000*60));
+    const s=Math.floor((diff%(1000*60))/1000);
+    document.getElementById("countdown").innerHTML =
+    d+"d "+h+"h "+m+"m "+s+"s";
+  },1000);
+}
+
+function showProposal(){
+  document.getElementById("countdownSection").classList.add("hidden");
+  document.getElementById("proposalSection").classList.remove("hidden");
+}
+
+function divineYes(){
+  createFireworks(15);
+  setTimeout(()=>{
+    document.getElementById("proposalSection").classList.add("hidden");
+    document.getElementById("letterSection").classList.remove("hidden");
+  },1000);
+}
+
+function showSecret(){
+  document.getElementById("letterSection").classList.add("hidden");
+  document.getElementById("secretSection").classList.remove("hidden");
+  createFireworks(40);
+}
+
+function createFireworks(num){
+  for(let i=0;i<num;i++){
+    let fw=document.createElement("div");
+    fw.className="firework";
+    fw.innerHTML="🎆";
+    fw.style.left=Math.random()*window.innerWidth+"px";
+    fw.style.top=Math.random()*window.innerHeight+"px";
+    document.body.appendChild(fw);
+    setTimeout(()=>fw.remove(),1000);
+  }
+}
+</script>
+
+</body>
+</html>
